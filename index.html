@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musk-Free — Better Alternatives to Elon Musk's Products</title>
+  <meta name="description" content="A guide to alternatives for every Elon Musk product and company. Make informed choices with your wallet." />
+  <style>
+    :root {
+      --bg: #f9f9f7;
+      --surface: #ffffff;
+      --border: #e4e4e0;
+      --text: #1a1a18;
+      --muted: #6b6b65;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --green: #16a34a;
+      --green-light: #f0fdf4;
+      --red: #dc2626;
+      --red-light: #fef2f2;
+      --tag-bg: #f1f1ef;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249,249,247,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 20px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--tag-bg);
+      text-decoration: none;
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 72px 24px 56px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.03em;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 32px;
+    }
+    .filter-bar input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .filter-bar input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+    .filter-bar input::placeholder { color: var(--muted); }
+
+    /* SECTION */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+      scroll-margin-top: 72px;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .section-meta { flex: 1; }
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .avoid-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red-light);
+      color: var(--red);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 8px;
+    }
+
+    /* CARDS GRID */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card-emoji {
+      font-size: 1.5rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tag-bg);
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .card-name {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .card-category {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: var(--tag-bg);
+      color: var(--muted);
+    }
+    .tag.green {
+      background: var(--green-light);
+      color: var(--green);
+    }
+    .tag.blue {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .card-link:hover { text-decoration: underline; }
+    .card-link svg {
+      width: 12px; height: 12px;
+    }
+
+    /* WHY SECTION */
+    .why-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 0 0 64px;
+      padding: 64px 24px;
+    }
+    .why-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .why-inner h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .why-inner p.lead {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 36px;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .why-card {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+    }
+    .why-card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    .why-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .why-card p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer p + p { margin-top: 6px; }
+
+    /* HIDDEN */
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 20px 40px; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Musk<span>Free</span></div>
+  <ul class="nav-links">
+    <li><a href="#twitter">X / Twitter</a></li>
+    <li><a href="#tesla">Tesla</a></li>
+    <li><a href="#starlink">Starlink</a></li>
+    <li><a href="#spacex">SpaceX</a></li>
+    <li><a href="#neuralink">Neuralink</a></li>
+    <li><a href="#xai">xAI / Grok</a></li>
+    <li><a href="#boring">The Boring Co.</a></li>
+    <li><a href="#doge">DOGE</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✦ Informed Consumer Guide</div>
+  <h1>Go <em>Musk-Free.</em><br>Here's how.</h1>
+  <p>Every product and company Elon Musk controls — with a vetted alternative for each one. Vote with your wallet.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Companies Covered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Alternatives Listed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Free to Choose</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="filter-bar">
+  <input type="text" id="search" placeholder="🔍  Search companies or alternatives…" oninput="filterCards()" />
+</div>
+
+<!-- WHY -->
+<div class="why-section">
+  <div class="why-inner">
+    <h2>Why does this matter?</h2>
+    <p class="lead">Consumer choices shape markets. Switching to alternatives sends a clear economic signal — and often means better products, privacy, and ethics.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-card-icon">🗳️</div>
+        <h3>Vote With Your Wallet</h3>
+        <p>Every purchase is a choice. Choosing alternatives redirects revenue away from companies you disagree with.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-icon">🔒</div>
+        <h3>Better Privacy</h3>
+        <p>Many alternatives offer stronger data protection, open-source transparency, and no ad-driven surveillance models.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-icon">🌱</div>
+        <h3>Support Competitors</h3>
+        <p>Healthy competition drives innovation. Supporting rival companies keeps markets from becoming monopolies.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-icon">🌍</div>
+        <h3>Collective Impact</h3>
+        <p>Individual choices aggregate into market forces. Millions of people switching creates real economic pressure.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== X / TWITTER ===== -->
+<section class="section" id="twitter">
+  <div class="section-header">
+    <div class="section-icon" style="background:#eff6ff;">𝕏</div>
+    <div class="section-meta">
+      <div class="section-title">X (formerly Twitter)</div>
+      <div class="section-subtitle">Acquired in 2022 for $44B. Since then: mass layoffs, reinstatement of banned accounts, algorithm opacity, paid verification, and significant advertiser exodus.</div>
+      <div class="avoid-badge">⚠ Owned &amp; operated by Elon Musk</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card" data-tags="twitter social bluesky">
+      <div class="card-top">
+        <div class="card-emoji">🦋</div>
+        <div><div class="card-name">Bluesky</div><div class="card-category">Microblogging</div></div>
+      </div>
+      <div class="card-desc">Decentralized social network built on the open AT Protocol. Clean feed, no ads, algorithmic transparency, and a rapidly growing community of Twitter refugees.</div>
+      <div class="card-tags">
+        <span class="tag green">Decentralized</span>
+        <span class="tag green">Open Protocol</span>
+        <span class="tag">Free</span>
+      </div>
+      <a class="card-link" href="https://bsky.app" target="_blank" rel="noopener">Visit Bluesky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="twitter social mastodon fediverse">
+      <div class="card-top">
+        <div class="card-emoji">🐘</div>
+        <div><div class="card-name">Mastodon</div><div class="card-category">Federated Social Network</div></div>
+      </div>
+      <div class="card-desc">Open-source, federated microblogging platform. No single owner, no ads, no algorithm manipulation. Pick a community server or run your own.</div>
+      <div class="card-tags">
+        <span class="tag green">Open Source</span>
+        <span class="tag green">Federated</span>
+        <span class="tag">Self-hostable</span>
+      </div>
+      <a class="card-link" href="https://joinmastodon.org" target="_blank" rel="noopener">Visit Mastodon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="twitter social threads instagram meta">
+      <div class="card-top">
+        <div class="card-emoji">🧵</div>
+        <div><div class="card-name">Threads</div><div class="card-category">Microblogging (Meta)</div></div>
+      </div>
+      <div class="card-desc">Instagram's text-based app with 200M+ users. Not perfect (it's Meta), but a direct Twitter replacement with a massive existing network and ActivityPub integration.</div>
+      <div class="card-tags">
+        <span class="tag">200M+ Users</span>
+        <span class="tag blue">ActivityPub</span>
+      </div>
+      <a class="card-link" href="https://threads.net" target="_blank" rel="noopener">Visit Threads <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="twitter social linkedin professional">
+      <div class="card-top">
+        <div class="card-emoji">💼</div>
+        <div><div class="card-name">LinkedIn</div><div class="card-category">Professional Network</div></div>
+      </div>
+      <div class="card-desc">For professional discourse and industry news, LinkedIn remains the dominant independent professional network with robust publishing tools.</div>
+      <div class="card-tags">
+        <span class="tag">Professional</span>
+        <span class="tag">1B+ Users</span>
+      </div>
+      <a class="card-link" href="https://linkedin.com" target="_blank" rel="noopener">Visit LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESLA ===== -->
+<section class="section" id="tesla">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fef2f2;">🚗</div>
+    <div class="section-meta">
+      <div class="section-title">Tesla</div>
+      <div class="section-subtitle">Musk is CEO and largest shareholder. Recent controversies include quality control issues, divisive political activities, and a ~50% stock drop in 2024 linked to perception of the brand.</div>
+      <div class="avoid-badge">⚠ CEO: Elon Musk</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card" data-tags="tesla ev car electric rivian">
+      <div class="card-top">
+        <div class="card-emoji">🟩</div>
+        <div><div class="card-name">Rivian</div><div class="card-category">Electric Trucks & SUVs</div></div>
+      </div>
+      <div class="card-desc">American EV startup making the R1T truck and R1S SUV. Strong off-road capability, Amazon partnership, and a growing Midwest manufacturing base.</div>
+      <div class="card-tags">
+        <span class="tag green">American-made</span>
+        <span class="tag">R1T / R1S</span>
+        <span class="tag">OTA Updates</span>
+      </div>
+      <a class="card-link" href="https://rivian.com" target="_blank" rel="noopener">Visit Rivian <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="tesla ev car electric polestar volvo">
+      <div class="card-top">
+        <div class="card-emoji">⚡</div>
+        <div><div class="card-name">Polestar</div><div class="card-category">Performance EVs</div></div>
+      </div>
+      <div class="card-desc">Swedish performance EV brand from Volvo/Geely. The Polestar 2 is a direct Model 3 competitor with excellent build quality and a strong Android Automotive integration.</div>
+      <div class="card-tags">
+        <span class="tag">Premium</span>
+        <span class="tag blue">Google Built-in</span>
+        <span class="tag green">B Corp Certified</span>
+      </div>
+      <a class="card-link" href="https://polestar.com" target="_blank" rel="noopener">Visit Polestar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="tesla ev car electric hyundai ioniq kia">
+      <div class="card-top">
+        <div class="card-emoji">🔋</div>
+        <div><div class="card-name">Hyundai / Kia EVs</div><div class="card-category">Mainstream EVs</div></div>
+      </div>
+      <div class="card-desc">Ioniq 6 and EV6 repeatedly win EV of the Year awards. Excellent range, fast 800V charging, widely available, and often cheaper than comparable Teslas.</div>
+      <div class="card-tags">
+        <span class="tag green">800V Charging</span>
+        <span class="tag">Award-winning</span>
+        <span class="tag">Value</span>
+      </div>
+      <a class="card-link" href="https://hyundaiusa.com/electric" target="_blank" rel="noopener">Visit Hyundai EV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="tesla ev car electric ford mustang">
+      <div class="card-top">
+        <div class="card-emoji">🐎</div>
+        <div><div class="card-name">Ford Mustang Mach-E</div><div class="card-category">Electric SUV</div></div>
+      </div>
+      <div class="card-desc">Ford's all-electric SUV with iconic styling, a large screen, BlueCruise hands-free driving, and a wide service network across North America.</div>
+      <div class="card-tags">
+        <span class="tag">BlueCruise</span>
+        <span class="tag blue">Wide Service Net</span>
+      </div>
+      <a class="card-link" href="https://ford.com/suvs/mach-e" target="_blank" rel="noopener">Visit Mach-E <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="tesla ev car electric bmw">
+      <div class="card-top">
+        <div class="card-emoji">🏎️</div>
+        <div><div class="card-name">BMW i4 / iX</div><div class="card-category">Luxury EVs</div></div>
+      </div>
+      <div class="card-desc">BMW's electric lineup offers premium build quality, a refined driving experience, and the extensive BMW dealer and service network worldwide.</div>
+      <div class="card-tags">
+        <span class="tag">Luxury</span>
+        <span class="tag">Global Service</span>
+      </div>
+      <a class="card-link" href="https://bmwusa.com/electric" target="_blank" rel="noopener">Visit BMW EV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STARLINK ===== -->
+<section class="section" id="starlink">
+  <div class="section-header">
+    <div class="section-icon" style="background:#faf5ff;">🛰️</div>
+    <div class="section-meta">
+      <div class="section-title">Starlink (SpaceX Internet)</div>
+      <div class="section-subtitle">Musk's satellite internet service with 6M+ subscribers. Has been controversially used as geopolitical leverage in conflicts, with service reportedly altered without notice.</div>
+      <div class="avoid-badge">⚠ Owned by SpaceX / Elon Musk</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card" data-tags="starlink internet satellite amazon kuiper">
+      <div class="card-top">
+        <div class="card-emoji">📡</div>
+        <div><div class="card-name">Amazon Kuiper</div><div class="card-category">Satellite Internet</div></div>
+      </div>
+      <div class="card-desc">Amazon's Project Kuiper is a direct Starlink competitor launching a constellation of 3,200+ satellites with commercial service beginning in 2025.</div>
+      <div class="card-tags">
+        <span class="tag blue">Launching 2025</span>
+        <span class="tag">3,200+ Satellites</span>
+      </div>
+      <a class="card-link" href="https://amazon.com/satellite" target="_blank" rel="noopener">Learn about Kuiper <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="starlink internet satellite viasat">
+      <div class="card-top">
+        <div class="card-emoji">🌐</div>
+        <div><div class="card-name">Viasat</div><div class="card-category">Satellite Internet</div></div>
+      </div>
+      <div class="card-desc">Established satellite internet provider with coverage across North America, Europe, and Latin America. Viasat-3 satellites offer improved speeds and capacity.</div>
+      <div class="card-tags">
+        <span class="tag">Available Now</span>
+        <span class="tag">Global Coverage</span>
+      </div>
+      <a class="card-link" href="https://viasat.com" target="_blank" rel="noopener">Visit Viasat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="starlink internet fiber broadband local isp">
+      <div class="card-top">
+        <div class="card-emoji">🔌</div>
+        <div><div class="card-name">Local Fiber / ISP</div><div class="card-category">Wired Broadband</div></div>
+      </div>
+      <div class="card-desc">If fiber or cable broadband is available in your area, it typically offers superior speed, lower latency, and better reliability than any satellite solution.</div>
+      <div class="card-tags">
+        <span class="tag green">Lower Latency</span>
+        <span class="tag green">Higher Speeds</span>
+        <span class="tag">Local Provider</span>
+      </div>
+      <a class="card-link" href="https://broadbandnow.com" target="_blank" rel="noopener">Find Local ISPs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SPACEX ===== -->
+<section class="section" id="spacex">
+  <div class="section-header">
+    <div class="section-icon" style="background:#f0fdf4;">🚀</div>
+    <div class="section-meta">
+      <div class="section-title">SpaceX</div>
+      <div class="section-subtitle">Privately held, Musk is CEO. Dominant in commercial launches, but federal contracts (NASA, DoD) have raised antitrust and conflict-of-interest concerns given Musk's DOGE role.</div>
+      <div class="avoid-badge">⚠ CEO: Elon Musk</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card" data-tags="spacex rocket launch rocket lab">
+      <div class="card-top">
+        <div class="card-emoji">🔩</div>
+        <div><div class="card-name">Rocket Lab</div><div class="card-category">Commercial Launch</div></div>
+      </div>
+      <div class="card-desc">New Zealand/US company specializing in small-satellite launches with the Electron rocket and developing the larger Neutron rocket for medium payloads.</div>
+      <div class="card-tags">
+        <span class="tag green">Public Company</span>
+        <span class="tag">Electron / Neutron</span>
+      </div>
+      <a class="card-link" href="https://rocketlabusa.com" target="_blank" rel="noopener">Visit Rocket Lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="spacex rocket launch ula united launch alliance">
+      <div class="card-top">
+        <div class="card-emoji">🏛️</div>
+        <div><div class="card-name">ULA (United Launch Alliance)</div><div class="card-category">Heavy Launch</div></div>
+      </div>
+      <div class="card-desc">Joint venture of Boeing and Lockheed Martin. Atlas V and the new Vulcan Centaur rocket handle government and commercial payloads with a near-perfect success record.</div>
+      <div class="card-tags">
+        <span class="tag">Vulcan / Atlas V</span>
+        <span class="tag blue">Government Trusted</span>
+      </div>
+      <a class="card-link" href="https://ulalaunch.com" target="_blank" rel="noopener">Visit ULA <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="spacex rocket launch arianespace europe esa">
+      <div class="card-top">
+        <div class="card-emoji">🇪🇺</div>
+        <div><div class="card-name">Arianespace</div><div class="card-category">European Launch Provider</div></div>
+      </div>
+      <div class="card-desc">Europe's launch provider backed by ESA. The Ariane 6 rocket handles medium-to-heavy payloads and is a key independent alternative to US providers.</div>
+      <div class="card-tags">
+        <span class="tag">Ariane 6</span>
+        <span class="tag green">ESA-backed</span>
+      </div>
+      <a class="card-link" href="https://arianespace.com" target="_blank" rel="noopener">Visit Arianespace <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEURALINK ===== -->
+<section class="section" id="neuralink">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fff7ed;">🧠</div>
+    <div class="section-meta">
+      <div class="section-title">Neuralink</div>
+      <div class="section-subtitle">Brain-computer interface company. Has faced FDA scrutiny, allegations of rushed animal testing causing unnecessary deaths, and concerns over privacy with neural data.</div>
+      <div class="avoid-badge">⚠ Co-founded &amp; backed by Elon Musk</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card" data-tags="neuralink brain bci synchron">
+      <div class="card-top">
+        <div class="card-emoji">🩺</div>
+        <div><div class="card-name">Synchron</div><div class="card-category">Brain-Computer Interface</div></div>
+      </div>
+      <div class="card-desc">Minimally invasive BCI company whose Stentrode device is implanted via blood vessels (no open-brain surgery). Already conducting human trials with FDA Breakthrough Device designation.</div>
+      <div class="card-tags">
+        <span class="tag green">FDA Breakthrough</span>
+        <span class="tag green">Human Trials</span>
+        <span class="tag">Minimally Invasive</span>
+      </div>
+      <a class="card-link" href="https://synchron.com" target="_blank" rel="noopener">Visit Synchron <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="neuralink brain bci braingate">
+      <div class="card-top">
+        <div class="card-emoji">🔬</div>
+        <div><div class="card-name">BrainGate</div><div class="card-category">Academic BCI Research</div></div>
+      </div>
+      <div class="card-desc">Academic research consortium (Brown, Stanford, UCSF, Case Western) pioneering neural interface technology with rigorous ethical oversight and open-publication standards.</div>
+      <div class="card-tags">
+        <span class="tag green">Academic</span>
+        <span class="tag green">Open Research</span>
+        <span class="tag blue">Ethical Oversight</span>
+      </div>
+      <a class="card-link" href="https://braingate.org" target="_blank" rel="noopener">Visit BrainGate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== xAI / GROK ===== -->
+<section class="section" id="xai">
+  <div class="section-header">
+    <div class="section-icon" style="background:#faf5ff;">🤖</div>
+    <div class="section-meta">
+      <div class="section-title">xAI / Grok</div>
+      <div class="section-subtitle">Musk's AI company launched in 2023 after he left OpenAI's board. Grok is embedded in X Premium. xAI raised $6B in 2024 despite ongoing concerns about content moderation and bias.</div>
+      <div class="avoid-badge">⚠ Founded &amp; owned by Elon Musk</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card" data-tags="grok xai ai claude anthropic">
+      <div class="card-top">
+        <div class="card-emoji">🔮</div>
+        <div><div class="card-name">Claude (Anthropic)</div><div class="card-category">AI Assistant</div></div>
+      </div>
+      <div class="card-desc">Built by Anthropic — an AI safety company founded by former OpenAI researchers. Claude prioritizes safety, honesty, and harmlessness with a Constitutional AI approach.</div>
+      <div class="card-tags">
+        <span class="tag green">Safety-focused</span>
+        <span class="tag green">Constitutional AI</span>
+        <span class="tag">Free Tier</span>
+      </div>
+      <a class="card-link" href="https://claude.ai" target="_blank" rel="noopener">Try Claude <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="grok xai ai chatgpt openai">
+      <div class="card-top">
+        <div class="card-emoji">🧠</div>
+        <div><div class="card-name">ChatGPT (OpenAI)</div><div class="card-category">AI Assistant</div></div>
+      </div>
+      <div class="card-desc">The leading AI assistant from OpenAI — the company Musk co-founded and later publicly criticized. GPT-4o offers multimodal capabilities with a free tier for all users.</div>
+      <div class="card-tags">
+        <span class="tag">Most Popular</span>
+        <span class="tag blue">Multimodal</span>
+        <span class="tag">Free Tier</span>
+      </div>
+      <a class="card-link" href="https://chatgpt.com" target="_blank" rel="noopener">Try ChatGPT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="grok xai ai gemini google">
+      <div class="card-top">
+        <div class="card-emoji">💎</div>
+        <div><div class="card-name">Gemini (Google)</div><div class="card-category">AI Assistant</div></div>
+      </div>
+      <div class="card-desc">Google's multimodal AI deeply integrated with Search, Docs, Gmail, and Android. Gemini 1.5 Pro has an industry-leading 1M token context window.</div>
+      <div class="card-tags">
+        <span class="tag blue">Google Integrated</span>
+        <span class="tag">1M Context</span>
+        <span class="tag">Free Tier</span>
+      </div>
+      <a class="card-link" href="https://gemini.google.com" target="_blank" rel="noopener">Try Gemini <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="grok xai ai mistral open source">
+      <div class="card-top">
+        <div class="card-emoji">🌬️</div>
+        <div><div class="card-name">Mistral AI</div><div class="card-category">Open-Weight AI</div></div>
+      </div>
+      <div class="card-desc">European AI company releasing powerful open-weight models. Le Chat is their assistant product. Mistral prioritizes transparency and European AI sovereignty.</div>
+      <div class="card-tags">
+        <span class="tag green">Open Weights</span>
+        <span class="tag green">European</span>
+        <span class="tag">Self-hostable</span>
+      </div>
+      <a class="card-link" href="https://mistral.ai" target="_blank" rel="noopener">Try Mistral <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE BORING COMPANY ===== -->
+<section class="section" id="boring">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fefce8;">🚇</div>
+    <div class="section-meta">
+      <div class="section-title">The Boring Company</div>
+      <div class="section-subtitle">Musk's tunneling venture has repeatedly promised to solve urban congestion via tunnel networks. Critics note the Las Vegas Loop carries far fewer people than originally claimed and resembles a single-file car tunnel rather than true mass transit.</div>
+      <div class="avoid-badge">⚠ Founded by Elon Musk</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card" data-tags="boring company tunnel transit subway metro public">
+      <div class="card-top">
+        <div class="card-emoji">🚇</div>
+        <div><div class="card-name">Public Transit</div><div class="card-category">Mass Transit</div></div>
+      </div>
+      <div class="card-desc">Subways, light rail, and buses move far more people per dollar than any single-file car tunnel. Investing in and using public transit is a proven, scalable urban solution.</div>
+      <div class="card-tags">
+        <span class="tag green">High Capacity</span>
+        <span class="tag green">Lower Emissions</span>
+        <span class="tag">Proven</span>
+      </div>
+      <a class="card-link" href="https://itdp.org" target="_blank" rel="noopener">Institute for Transportation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="boring company tunnel hyperloop virgin">
+      <div class="card-top">
+        <div class="card-emoji">🌀</div>
+        <div><div class="card-name">Hardt Hyperloop</div><div class="card-category">Future Transit</div></div>
+      </div>
+      <div class="card-desc">European hyperloop company developing vacuum tube transit with genuine multi-passenger capacity goals, not single-car tunnels. Still in development but architecturally sound.</div>
+      <div class="card-tags">
+        <span class="tag blue">European</span>
+        <span class="tag">R&D Phase</span>
+      </div>
+      <a class="card-link" href="https://hardt.global" target="_blank" rel="noopener">Visit Hardt Hyperloop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOGE ===== -->
+<section class="section" id="doge">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fef2f2;">🏛️</div>
+    <div class="section-meta">
+      <div class="section-title">DOGE (Dept. of Government Efficiency)</div>
+      <div class="section-subtitle">Musk's advisory role in the US government. Has led to mass federal layoffs, access to sensitive government data systems, and multiple legal challenges. Not a product — but a source of direct political and civic concern.</div>
+      <div class="avoid-badge">⚠ Led by Elon Musk (advisory role)</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card" data-tags="doge government politics civic">
+      <div class="card-top">
+        <div class="card-emoji">📢</div>
+        <div><div class="card-name">Contact Your Representatives</div><div class="card-category">Civic Action</div></div>
+      </div>
+      <div class="card-desc">The most direct way to push back on policies you disagree with. Call, email, or write to your senators and congressional representatives using official contact tools.</div>
+      <div class="card-tags">
+        <span class="tag green">Direct Impact</span>
+        <span class="tag">Free</span>
+      </div>
+      <a class="card-link" href="https://congress.gov/contact-us" target="_blank" rel="noopener">Find Your Rep <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="doge government politics civic aclu">
+      <div class="card-top">
+        <div class="card-emoji">⚖️</div>
+        <div><div class="card-name">Support the ACLU</div><div class="card-category">Legal Advocacy</div></div>
+      </div>
+      <div class="card-desc">The American Civil Liberties Union has filed multiple lawsuits related to DOGE's data access and federal workforce actions. Donations directly fund litigation and advocacy.</div>
+      <div class="card-tags">
+        <span class="tag green">Legal Action</span>
+        <span class="tag">Non-profit</span>
+      </div>
+      <a class="card-link" href="https://aclu.org" target="_blank" rel="noopener">Support ACLU <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+    <div class="card" data-tags="doge government politics civic vote register">
+      <div class="card-top">
+        <div class="card-emoji">🗳️</div>
+        <div><div class="card-name">Register &amp; Vote</div><div class="card-category">Electoral Action</div></div>
+      </div>
+      <div class="card-desc">The most powerful long-term check on any political or corporate influence is an informed electorate. Check your registration, vote in every election — local included.</div>
+      <div class="card-tags">
+        <span class="tag green">Highest Impact</span>
+        <span class="tag">Every Election</span>
+      </div>
+      <a class="card-link" href="https://vote.gov" target="_blank" rel="noopener">vote.gov <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>MuskFree is an independent, non-commercial guide. No affiliation with any listed company.</p>
+  <p>This site presents publicly documented concerns and widely available alternatives. Make your own informed choices.</p>
+  <p style="margin-top:16px; font-size:0.75rem;">Open source · <a href="https://github.com/ozansabrican/alternatives-to-musk" target="_blank">View on GitHub</a></p>
+</footer>
+
+<script>
+  function filterCards() {
+    const query = document.getElementById('search').value.toLowerCase().trim();
+    const sections = document.querySelectorAll('.section');
+
+    sections.forEach(section => {
+      const cards = section.querySelectorAll('.card');
+      let sectionVisible = false;
+
+      cards.forEach(card => {
+        const text = (card.textContent + card.dataset.tags).toLowerCase();
+        const match = !query || text.includes(query);
+        card.classList.toggle('hidden', !match);
+        if (match) sectionVisible = true;
+      });
+
+      // Hide section header if no cards match
+      const header = section.querySelector('.section-header');
+      if (header) header.classList.toggle('hidden', !sectionVisible && query !== '');
+    });
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
